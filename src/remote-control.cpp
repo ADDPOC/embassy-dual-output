@@ -185,7 +185,8 @@ static void req_start(obs_data_t *req, obs_data_t *res, void *)
 		if (!errors.empty())
 			return fail(res, errors);
 		if (!started)
-			return fail(res, "Nothing to start: tick a destination that has a server URL and a stream key.");
+			return fail(res,
+				    "Nothing to start: tick a destination that has a server URL and a stream key.");
 		ok(res);
 	});
 }
