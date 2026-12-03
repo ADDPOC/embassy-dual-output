@@ -251,6 +251,16 @@ std::vector<std::string> StreamGroup::Statuses()
 	return out;
 }
 
+std::string StreamGroup::DestinationStatus(size_t index)
+{
+	std::lock_guard<std::mutex> lock(statusMutex);
+	for (auto &lo : live) {
+		if (lo->destIndex == index)
+			return lo->status;
+	}
+	return "Off";
+}
+
 void StreamGroup::SetStatus(LiveOutput *lo, const std::string &status)
 {
 	std::lock_guard<std::mutex> lock(statusMutex);

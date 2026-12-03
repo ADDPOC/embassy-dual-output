@@ -49,6 +49,9 @@ target_sources(
     src/stream-group.cpp
     src/stream-group.hpp
     src/plugin-state.hpp
+    src/remote-control.cpp
+    src/remote-control.hpp
+    src/obs-websocket-api.h
 )
 
 set_target_properties_plugin(${CMAKE_PROJECT_NAME} PROPERTIES OUTPUT_NAME ${_name})

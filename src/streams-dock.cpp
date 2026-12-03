@@ -163,6 +163,19 @@ void GroupPanel::BuildTable()
 	building = false;
 }
 
+void GroupPanel::Reload()
+{
+	building = true;
+	int idx = encoder->findData(QString::fromStdString(group.encoderId));
+	if (idx >= 0)
+		encoder->setCurrentIndex(idx);
+	bitrate->setValue(group.videoBitrate);
+	follow->setChecked(group.followMainStream);
+	building = false;
+	BuildTable();
+	UpdateStatus();
+}
+
 void GroupPanel::SaveFromUi()
 {
 	if (building || group.Active())
@@ -310,8 +323,29 @@ void GroupPanel::UpdateStatus()
 
 /* ------------------------------------------------------------------------ */
 
+static StreamsDock *streamsDock = nullptr;
+
+void ReloadStreamsDock()
+{
+	if (streamsDock)
+		streamsDock->ReloadAll();
+}
+
+StreamsDock::~StreamsDock()
+{
+	if (streamsDock == this)
+		streamsDock = nullptr;
+}
+
+void StreamsDock::ReloadAll()
+{
+	portrait->Reload();
+	landscape->Reload();
+}
+
 StreamsDock::StreamsDock(QWidget *parent) : QWidget(parent)
 {
+	streamsDock = this;
 	auto *outer = new QVBoxLayout(this);
 	outer->setContentsMargins(0, 0, 0, 0);
 

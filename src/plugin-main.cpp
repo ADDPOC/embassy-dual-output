@@ -18,6 +18,7 @@
 #include "portrait-canvas.hpp"
 #include "portrait-dock.hpp"
 #include "streams-dock.hpp"
+#include "remote-control.hpp"
 
 #include <memory>
 
@@ -214,6 +215,10 @@ void obs_module_post_load(void)
 		std::make_unique<StreamGroup>("portrait", "Portrait", []() { return PortraitCanvas::Get().Video(); });
 	landscapeGroup = std::make_unique<StreamGroup>("landscape", "Landscape", []() { return obs_get_video(); });
 	load_stream_settings();
+
+	/* Lets Embassy Group Streamer show and control Dual Output through
+	 * OBS's WebSocket server (keys are never sent back out). */
+	RemoteControlRegister();
 }
 
 void obs_module_unload(void)
