@@ -75,6 +75,15 @@ Keep your main platform (e.g. Twitch) in OBS **Settings → Stream** as usual. U
 
 Upload guide: each destination uses roughly its bitrate. Example: Twitch 6000 + Kick 6000 + TikTok 6000 + Shorts 6000 = about 24 Mbps upload.
 
+## Control it from Embassy Group Streamer (0.2.0+)
+
+Embassy Group Streamer can show and control Dual Output through OBS's WebSocket server: **Configuration → OBS connection → Dual Output** tab.
+It shows each destination's status, starts and stops each group, and lets you paste new stream keys. Keys are only ever sent *into* the plugin; it never sends them back out.
+
+For developers: the plugin registers the obs-websocket vendor `embassy-dual-output` (requests `GetStatus`, `Start`, `Stop`, `SetDestination`, `AddDestination`, `RemoveDestination`, `SetGroup`, `SetPortraitScene`). See `src/remote-control.hpp`.
+
+> Don't use the same stream keys in Dual Output and StreamElements Multistreaming (SE.Live) at the same time. Two senders on one key kick each other off.
+
 ## Where things are saved
 
 - Portrait scenes are saved with your OBS **scene collection**.

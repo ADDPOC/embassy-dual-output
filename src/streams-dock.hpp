@@ -23,6 +23,8 @@ public:
 
 public slots:
 	void UpdateStatus();
+	/* Re-read settings from the group (after a remote change) */
+	void Reload();
 
 private slots:
 	void ToggleStream();
@@ -52,6 +54,9 @@ class StreamsDock : public QWidget {
 
 public:
 	explicit StreamsDock(QWidget *parent = nullptr);
+	~StreamsDock() override;
+
+	void ReloadAll();
 
 private:
 	GroupPanel *portrait = nullptr;

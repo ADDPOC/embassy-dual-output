@@ -54,6 +54,8 @@ public:
 
 	/* One status line per destination, safe to call from the UI thread */
 	std::vector<std::string> Statuses();
+	/* Status of one destination ("Off" when it isn't running) */
+	std::string DestinationStatus(size_t index);
 
 	obs_data_t *Save() const;
 	void Load(obs_data_t *data);
