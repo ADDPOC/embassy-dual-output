@@ -1,5 +1,5 @@
 /*
- * "Dual Output Streams" dock: destinations, stream keys, encoder and
+ * "Multi Output Streams" dock: destinations, stream keys, encoder and
  * start/stop for the portrait group and the extra landscape group.
  */
 #pragma once

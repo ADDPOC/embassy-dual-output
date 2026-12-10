@@ -9,6 +9,6 @@ StreamGroup &LandscapeGroup();
 /* Writes stream settings (destinations, bitrates) to the plugin config file */
 void SaveStreamSettings();
 
-/* Re-reads both groups into the "Dual Output Streams" dock after a change made
+/* Re-reads both groups into the "Multi Output Streams" dock after a change made
  * from outside the dock (remote control). Call on the UI thread. */
 void ReloadStreamsDock();

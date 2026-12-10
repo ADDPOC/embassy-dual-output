@@ -137,7 +137,7 @@ static void add_docks()
 
 	auto *main = static_cast<QMainWindow *>(obs_frontend_get_main_window());
 	obs_frontend_add_dock_by_id(DOCK_PORTRAIT, "Portrait Canvas", new PortraitDock(main));
-	obs_frontend_add_dock_by_id(DOCK_STREAMS, "Dual Output Streams", new StreamsDock(main));
+	obs_frontend_add_dock_by_id(DOCK_STREAMS, "Multi Output Streams", new StreamsDock(main));
 	docksAdded = true;
 }
 

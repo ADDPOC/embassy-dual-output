@@ -14,7 +14,7 @@
  *   SetPortraitScene   {scene}
  *
  * Stream keys can be written but are never sent back out. Every request runs
- * on OBS's UI thread so it can't race the "Dual Output Streams" dock.
+ * on OBS's UI thread so it can't race the "Multi Output Streams" dock.
  */
 #pragma once
 

@@ -33,6 +33,7 @@ static const struct {
 	{"YouTube", "rtmp://a.rtmp.youtube.com/live2"},
 	{"Twitch", "rtmp://live.twitch.tv/app"},
 	{"Kick", ""},
+	{"Razo", ""}, /* razo.tv: RTMPS server + key from Creator Dashboard -> Stream URL & Key */
 	{"Facebook", "rtmps://live-api-s.facebook.com:443/rtmp/"},
 	{"Instagram", ""},
 	{"Custom RTMP", ""},
@@ -363,7 +364,7 @@ StreamsDock::StreamsDock(QWidget *parent) : QWidget(parent)
 				  "destination.",
 				  content);
 	landscape = new GroupPanel(LandscapeGroup(), "Extra landscape 16:9 destinations",
-				   "Sends your normal OBS picture to extra platforms (Kick, YouTube, ...) so you "
+				   "Sends your normal OBS picture to extra platforms (Kick, YouTube, Razo, ...) so you "
 				   "don't need SE.Live. Keep your main platform in OBS's normal Stream settings.",
 				   content);
 	v->addWidget(portrait);
