@@ -3,9 +3,9 @@
 Stream **landscape 16:9 and portrait 9:16 at the same time** from one OBS, to as many platforms as you want.
 
 - **Portrait Canvas dock**: a live 9:16 preview, its own portrait scenes, and quick layouts (full screen, top half, bottom half, cam on top).
-- **Dual Output Streams dock**: destinations and stream keys for:
+- **Multi Output Streams dock**: destinations and stream keys for:
   - **Portrait**: TikTok, YouTube Shorts, Reels.
-  - **Extra landscape**: Kick, YouTube and others. This replaces SE.Live.
+  - **Extra landscape**: Kick, YouTube, Razo and others. This replaces SE.Live.
 - Each group is **encoded once on your GPU**, then sent to every destination you tick. Adding a platform only uses more upload bandwidth, not more GPU.
 - Can start and stop with OBS's normal **Start Streaming** button.
 
@@ -36,7 +36,7 @@ Requires **OBS Studio 33 or newer** (uses the OBS 33 plugin folder layout) on Wi
 3. Copy that folder into:
    `C:\ProgramData\obs-studio\plugins\`
    The result should be `C:\ProgramData\obs-studio\plugins\embassy-dual-output\embassy-dual-output.dll` (OBS 33 plugin layout).
-4. Start OBS. Open **Docks** in the top menu and tick **Portrait Canvas** and **Dual Output Streams**.
+4. Start OBS. Open **Docks** in the top menu and tick **Portrait Canvas** and **Multi Output Streams**.
 
 > **Important:** remove the **SE.Live / StreamElements plugin** and **Aitum Vertical** first. Each of them also adds a vertical canvas, and that conflict is what has been crashing your OBS. Uninstall them from Windows *Apps*. If OBS still crashes afterwards, reinstall OBS (keep the "delete settings" box unchecked).
 
@@ -61,7 +61,7 @@ The first time you open it, three destinations are already listed, all switched 
 - **Extra landscape:** YouTube and Kick
 - **Twitch** stays in OBS's normal **Settings → Stream**.
 
-1. Paste each platform's **Server URL** into its row. YouTube's is already filled in. Use **+ Destination** to add more platforms.
+1. Paste each platform's **Server URL** into its row. YouTube's is already filled in. Use **+ Destination** to add more platforms (Razo is in the list: copy its **RTMPS server** and key from razo.tv → Creator Dashboard → Stream URL & Key).
 2. Copy the **stream key** from that platform's live dashboard and click **Paste key** on its row. This also switches the destination on.
    - **New TikTok key while you're already live?** Copy it and click **Paste key**. Only TikTok reconnects; Twitch, YouTube and Kick keep streaming.
    - **TikTok** only gives an RTMP server and key to accounts that have access. If you don't see one in TikTok LIVE Studio or LIVE Center, keep using TikTok LIVE Studio for TikTok.
